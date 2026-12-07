@@ -39,12 +39,22 @@ ThemeData buildLyrifyTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: const Color(0xFF121212),
-      indicatorColor: seed.withValues(alpha: 0.22),
+      height: 66,
+      backgroundColor: const Color(0xFF0E0E0E),
+      surfaceTintColor: Colors.transparent,
+      indicatorColor: seed.withValues(alpha: 0.18),
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return IconThemeData(
+          color: selected ? Colors.white : Colors.white.withValues(alpha: 0.58),
+          size: 24,
+        );
+      }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return TextStyle(
-          fontSize: 12,
+          fontSize: 11.5,
+          color: selected ? Colors.white : Colors.white.withValues(alpha: 0.58),
           fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
         );
       }),

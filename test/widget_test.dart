@@ -183,7 +183,8 @@ void main() {
     expect(find.text('Home'), findsNothing);
   });
 
-  testWidgets('Authenticated home shows Popular and Recently Played', (tester) async {
+  testWidgets('Authenticated home shows redesigned sections and empty recents',
+      (tester) async {
     final auth = AuthProvider(debugBypassAuth: true);
     await auth.init();
 
@@ -204,13 +205,15 @@ void main() {
 
     expect(catalog.homeReady, isTrue);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Popular Music'), findsOneWidget);
-    expect(find.text('Recommended for You'), findsOneWidget);
+    expect(find.text('Recents'), findsOneWidget);
+    expect(find.text('See all'), findsOneWidget);
+    expect(find.text('No recently played songs yet'), findsOneWidget);
+    expect(find.text('Start listening'), findsOneWidget);
     expect(find.text('Fake Lyrics Video'), findsWidgets);
 
-    // Slivers below the fold are built lazily — scroll until Recent appears.
+    // Slivers below the fold are built lazily — scroll until Discovery sections appear.
     await tester.scrollUntilVisible(
-      find.text('Recently Played'),
+      find.text('Recommended for you'),
       200,
       scrollable: find
           .descendant(
@@ -221,8 +224,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Recently Played'), findsOneWidget);
-    expect(find.text('No recent plays yet'), findsOneWidget);
+    expect(find.text('Popular music'), findsOneWidget);
+    expect(find.text('Recommended for you'), findsOneWidget);
     expect(find.text('Featured'), findsNothing);
   });
 
@@ -265,7 +268,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Downloads'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Downloads'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('No downloads yet'), findsOneWidget);

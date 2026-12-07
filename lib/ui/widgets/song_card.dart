@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/formatters.dart';
 import '../../data/models/song.dart';
+import 'lyrify_artwork.dart';
 
 class SongCard extends StatelessWidget {
   const SongCard({
@@ -44,7 +45,10 @@ class _ListSongCard extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           child: Row(
             children: [
-              _Thumbnail(url: song.thumbnailUrl, size: 64),
+              SizedBox(
+                width: 64,
+                child: LyrifyArtwork(url: song.thumbnailUrl, borderRadius: 8),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -113,7 +117,7 @@ class _CompactSongCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _Thumbnail(url: song.thumbnailUrl, size: 140, radius: 12),
+            LyrifyArtwork(url: song.thumbnailUrl, borderRadius: 12),
             const SizedBox(height: 8),
             Text(
               song.title,
@@ -134,56 +138,6 @@ class _CompactSongCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Thumbnail extends StatelessWidget {
-  const _Thumbnail({
-    required this.url,
-    required this.size,
-    this.radius = 8,
-  });
-
-  final String url;
-  final double size;
-  final double radius;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: url.isEmpty
-            ? ColoredBox(
-                color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                child: const Icon(Icons.music_note, color: Colors.white54),
-              )
-            : Image.network(
-                url,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => ColoredBox(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  child: const Icon(Icons.music_note, color: Colors.white54),
-                ),
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return ColoredBox(
-                    color:
-                        Theme.of(context).colorScheme.surfaceContainerHighest,
-                    child: const Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    ),
-                  );
-                },
-              ),
       ),
     );
   }

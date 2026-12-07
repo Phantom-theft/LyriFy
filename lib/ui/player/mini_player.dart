@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/playback_controller.dart';
+import '../widgets/lyrify_artwork.dart';
 import 'artwork_color.dart';
 import 'offline_playback.dart';
 
@@ -25,113 +26,99 @@ class MiniPlayer extends StatelessWidget {
 
     final bg = playback.artworkColor;
 
-    return Material(
-      color: bg,
-      elevation: 8,
-      child: InkWell(
-        onTap: () {
-          final offline = playback.offlinePlayback;
-          if (offline != null) {
-            context.push(
-              '/player/${song.id}',
-              extra: OfflinePlayback(
-                item: offline.item,
-                queueSongIds: offline.queueSongIds,
-              ),
-            );
-          } else {
-            context.push('/player/${song.id}', extra: song);
-          }
-        },
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            LinearProgressIndicator(
-              value: progress,
-              minHeight: 2,
-              backgroundColor: Colors.white.withValues(alpha: 0.12),
-              color: Colors.white.withValues(alpha: 0.85),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: SizedBox(
-                      width: 48,
-                      height: 48,
-                      child: _Artwork(url: song.thumbnailUrl),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+      child: Material(
+        color: bg,
+        borderRadius: BorderRadius.circular(10),
+        clipBehavior: Clip.antiAlias,
+        elevation: 4,
+        child: InkWell(
+          onTap: () {
+            final offline = playback.offlinePlayback;
+            if (offline != null) {
+              context.push(
+                '/player/${song.id}',
+                extra: OfflinePlayback(
+                  item: offline.item,
+                  queueSongIds: offline.queueSongIds,
+                ),
+              );
+            } else {
+              context.push('/player/${song.id}', extra: song);
+            }
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 7, 4, 7),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 44,
+                      child: LyrifyArtwork(
+                        url: song.thumbnailUrl,
+                        borderRadius: 6,
+                        fallbackIconSize: 20,
+                        backgroundColor: kArtworkFallbackColor,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          song.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            song.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13.5,
+                              height: 1.2,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          song.artist,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.75),
-                            fontSize: 12,
+                          const SizedBox(height: 2),
+                          Text(
+                            song.artist,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.75),
+                              fontSize: 12,
+                              height: 1.2,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  IconButton(
-                    tooltip: playback.playing ? 'Pause' : 'Play',
-                    onPressed: () => playback.togglePlayPause(),
-                    icon: Icon(
-                      playback.playing
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
-                      color: Colors.white,
-                      size: 28,
+                    IconButton(
+                      tooltip: playback.playing ? 'Pause' : 'Play',
+                      onPressed: () => playback.togglePlayPause(),
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        playback.playing
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                        color: Colors.white,
+                        size: 28,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+              LinearProgressIndicator(
+                value: progress,
+                minHeight: 2,
+                backgroundColor: Colors.white.withValues(alpha: 0.14),
+                color: Colors.white.withValues(alpha: 0.88),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class _Artwork extends StatelessWidget {
-  const _Artwork({required this.url});
-
-  final String url;
-
-  @override
-  Widget build(BuildContext context) {
-    if (url.trim().isEmpty) {
-      return const ColoredBox(
-        color: kArtworkFallbackColor,
-        child: Icon(Icons.music_note, color: Colors.white70, size: 22),
-      );
-    }
-    return Image.network(
-      url,
-      fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => const ColoredBox(
-        color: kArtworkFallbackColor,
-        child: Icon(Icons.music_note, color: Colors.white70, size: 22),
       ),
     );
   }
