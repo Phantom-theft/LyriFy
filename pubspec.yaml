@@ -1,0 +1,36 @@
+name: lyrify_app
+description: "Lyrify — music lyrics-video app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5
+  go_router: ^16.2.4
+  video_player: ^2.10.0
+  chewie: ^1.12.1
+  material_ui: ^1.11.1
+  path_provider: ^2.1.6
+  sqflite: ^2.4.6
+  path: ^1.9.1
+  dio: ^5.11.1
+  supabase_flutter: ^2.18.3
+  youtube_player: ^4.0.3
+  just_audio: ^0.10.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
+  path_provider_platform_interface: ^2.1.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - supabase.env
